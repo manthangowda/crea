@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareCompanion</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div>
+        <h1>CareCompanion</h1>
+        <p>Track post-surgery recovery and generate a summary report for your doctor.</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="panel input-panel">
+        <h2>Daily Health Log</h2>
+        <form id="entry-form">
+          <label>
+            Date
+            <input type="date" id="entry-date" required />
+          </label>
+          <label>
+            Pain level
+            <select id="pain-level" required>
+              <option value="">Select pain level</option>
+              <option value="0">0 — No pain</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5 — Moderate</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10 — Severe</option>
+            </select>
+          </label>
+          <label>
+            Mobility
+            <select id="mobility" required>
+              <option value="">Select mobility</option>
+              <option value="Excellent">Excellent</option>
+              <option value="Good">Good</option>
+              <option value="Fair">Fair</option>
+              <option value="Limited">Limited</option>
+              <option value="Unable">Unable</option>
+            </select>
+          </label>
+          <label>
+            Wound status
+            <select id="wound-status" required>
+              <option value="">Select wound status</option>
+              <option value="Normal">Normal</option>
+              <option value="Slight redness">Slight redness</option>
+              <option value="Swelling">Swelling</option>
+              <option value="Drainage">Drainage</option>
+              <option value="Painful">Painful</option>
+            </select>
+          </label>
+          <label>
+            Temperature (°C)
+            <input type="number" id="temperature" step="0.1" min="34" max="42" required />
+          </label>
+          <label>
+            Mood / energy
+            <select id="mood" required>
+              <option value="">Select mood</option>
+              <option value="Great">Great</option>
+              <option value="Good">Good</option>
+              <option value="Okay">Okay</option>
+              <option value="Tired">Tired</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+          <label>
+            Notes
+            <textarea id="notes" rows="3" placeholder="Add recovery notes, medication changes, or concerns."></textarea>
+          </label>
+          <button type="submit" class="primary-btn">Save Entry</button>
+        </form>
+      </section>
+
+      <section class="panel entries-panel">
+        <div class="panel-header">
+          <h2>Logged Entries</h2>
+          <button id="clear-entries">Clear All</button>
+        </div>
+        <div id="entries-list" class="entries-list"></div>
+      </section>
+
+      <section class="panel report-panel">
+        <div class="panel-header">
+          <h2>Recovery Summary Report</h2>
+          <div class="report-actions">
+            <button id="generate-report" class="secondary-btn">Refresh Report</button>
+            <button id="download-report" class="primary-btn">Download Report</button>
+          </div>
+        </div>
+        <pre id="summary-output" class="report-output">No report generated yet.</pre>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
